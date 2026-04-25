@@ -1,0 +1,21 @@
+# Research Summary
+
+- Research Date: `2026-04-25`
+- Official Version: Gradio docs page shows `6.13.0`; PyPI JSON reported package version `6.13.0` uploaded `2026-04-20T23:16:10.057395Z`.
+- Official Sources Used:
+  - `https://www.gradio.app/llms.txt`
+  - `https://www.gradio.app/docs`
+  - `https://www.gradio.app/changelog`
+  - `https://www.gradio.app/guides`
+  - `https://pypi.org/project/gradio/`
+  - `https://pypi.org/pypi/gradio/json`
+- Key Findings:
+  - `gr.Blocks` is the appropriate baseline for a project management app because it supports custom layout, event wiring, state, queues, tabs, sidebars, and multi-step flows.
+  - The official `llms.txt` capture includes the Gradio 6 migration guide, quickstart, Interface, Blocks/events, layout, custom CSS/JS, streaming, and full API signatures.
+  - A curated component semantic-fit guide was added in `COMPONENTS_AND_SEMANTIC_FIT.md` so agents can choose specific components rather than falling back to generic HTML/text fields.
+  - A practical build guide was added in `GRADIO_APP_GUIDE.md` for conventional Gradio 6 app architecture in this workspace.
+- Compatibility Notes:
+  - Gradio 6 moves app-level `theme`, `css`, `css_paths`, `js`, `head`, and `head_paths` from `Blocks()` to `launch()`.
+  - `show_api` is replaced by `footer_links`; event callbacks should use `api_visibility`.
+  - Chatbot tuple format is removed; use messages format with `role` and `content`.
+  - Direct nested docs pages such as `/docs/gradio/textbox` were reachable in the browser but returned a content type the mirror script rejected. The official `llms.txt` mirror contains the relevant API reference signatures and component descriptions.
