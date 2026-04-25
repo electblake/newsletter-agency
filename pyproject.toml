@@ -1,0 +1,18 @@
+[project]
+name = "newsletter-agency"
+version = "0.1.0"
+description = ""
+requires-python = ">=3.12"
+dependencies = [
+    "mcp-email-server>=0.6.3",
+    "mcpm>=2.14.0",
+]
+
+[project.scripts]
+mcp-email-server = "mcp_email_server.cli:app"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.uv]
+package = true

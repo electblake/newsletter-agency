@@ -1,0 +1,4 @@
+interface:
+  display_name: "Newsletter Tools"
+  short_description: "Run and document newsletter MCP tools"
+  default_prompt: "Use $newsletter-tools to add or update a newsletter-agency MCP tool guide."

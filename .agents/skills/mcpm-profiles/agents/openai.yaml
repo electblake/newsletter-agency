@@ -1,0 +1,4 @@
+interface:
+  display_name: "MCPM Profiles"
+  short_description: "Manage MCPM profiles and client assignments"
+  default_prompt: "Use $mcpm-profiles to create MCPM profiles, add servers to profiles, and assign profiles to clients."

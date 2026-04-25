@@ -1,0 +1,24 @@
+# Research Summary
+
+- Research Date: `2026-04-25`
+- Official Version: `mcp-email-server==0.6.3` is installed locally; the mirrored GitHub page listed `0.6.3` as the latest release on `2026-04-25`.
+- Official Sources:
+  - `https://ai-zerolab.github.io/mcp-email-server/`
+  - `https://github.com/ai-zerolab/mcp-email-server`
+  - `https://github.com/llms.txt`
+- Key Findings:
+  - `mcp-email-server` provides IMAP and SMTP access through an MCP server.
+  - The installed console script entry point is `mcp-email-server = mcp_email_server.cli:app`.
+  - The upstream README recommends using the UI command first to configure the email server, then configuring an MCP client to run the server over `stdio`.
+  - Runtime commands observed locally: `stdio`, `sse`, `streamable-http`, `ui`, and `reset`.
+  - `stdio` is the recommended MCP-client transport shape in the upstream examples.
+  - `sse` and `streamable-http` accept `--host` and `--port`; local help defaults are `localhost` and `9557`.
+  - `ui` is used by upstream docs to configure the email server.
+  - Environment variables can configure the server; required values are email address, password, IMAP host, and SMTP host. IMAP port defaults to `993`; SMTP port defaults to `465`.
+  - Environment variables take precedence over the TOML UI configuration.
+  - The default TOML configuration path documented upstream is `~/.config/zerolib/mcp_email_server/config.toml`.
+- Compatibility Notes:
+  - This project exposes `mcp-email-server` through `[project.scripts]` and sets `[tool.uv] package = true`, so `uv sync` installs the project entry point into `.venv/Scripts`.
+  - This project also adds `.venv/Scripts` to PATH through `mise.toml`, so package and project console scripts are available under `mise exec`.
+  - Attachment downloads are disabled by default upstream for security reasons; enable only deliberately with `MCP_EMAIL_SERVER_ENABLE_ATTACHMENT_DOWNLOAD=true` or TOML `enable_attachment_download = true`.
+  - Sent mail is saved to the IMAP Sent folder by default; disable with `MCP_EMAIL_SERVER_SAVE_TO_SENT=false` or TOML `save_to_sent = false`.
