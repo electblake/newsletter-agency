@@ -12,6 +12,9 @@ The format is based on [Keep a Changelog], and this project intends to follow [S
 - Added OpenAI Agents SDK human-in-the-loop MCP reference material for future implementation work.
 - Added the project changelog and local changelog maintenance references.
 - Added markdown sample newsletter and subscriber response fixtures under `samples/`, with root documentation in `SAMPLES.md`.
+- Added Gradio reference mirrors and component-selection guidance under `.agents/references/gradio/`.
+- Added a root `app.py` Gradio scaffold for the Newsletter Agency tabbed layout.
+- Added an importable `newsletter_agency.mcpm` interface for structured MCPM inventory data.
 
 [Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
 [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
