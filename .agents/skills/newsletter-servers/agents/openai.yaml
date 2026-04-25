@@ -1,4 +1,0 @@
-interface:
-  display_name: "Newsletter Servers"
-  short_description: "Manage newsletter MCP servers in clients"
-  default_prompt: "Use $newsletter-servers to manage newsletter MCP servers and client assignments for this project."

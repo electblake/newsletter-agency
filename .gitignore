@@ -133,3 +133,8 @@ build/
 .env.local
 .env.*.local
 
+.playwright-mcp
+.playwright
+.playwright*
+.env
+

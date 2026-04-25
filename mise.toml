@@ -6,10 +6,6 @@ uv = "latest"
 [env]
 _.path = [".venv/Scripts", "node_modules/.bin"]
 
-[tasks.thunderbird-mcp]
-description = "start server tool: thunderbird-mcp"
-run = "npm run thunderbird-mcp"
-
 [tasks.mcp-email-serve]
 description = "start server tool: mcp-email-server"
 run = "uv run python -m mcp-email-serve"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Newsletter Agency"
+  short_description: "Project tools and MCP server workflows"
+  default_prompt: "Use $newsletter-agency to report available project capabilities, manage newsletter MCP tools, or update server/client setup."

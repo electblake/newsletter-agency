@@ -5,6 +5,7 @@
 - Official Sources:
   - `https://ai-zerolab.github.io/mcp-email-server/`
   - `https://github.com/ai-zerolab/mcp-email-server`
+  - `https://github.com/ai-zerolab/mcp-email-server/tree/main`
   - `https://github.com/llms.txt`
 - Key Findings:
   - `mcp-email-server` provides IMAP and SMTP access through an MCP server.

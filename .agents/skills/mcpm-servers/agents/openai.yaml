@@ -1,4 +1,0 @@
-interface:
-  display_name: "MCPM Servers"
-  short_description: "Manage MCPM client server assignments"
-  default_prompt: "Use $mcpm-servers to list MCPM clients and add or remove MCP servers from client configs."

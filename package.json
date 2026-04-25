@@ -4,14 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "thunderbird-mcp": "node node_modules\\thunderbird-mcp\\mcp-bridge.cjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "thunderbird-mcp": "github:TKasperczyk/thunderbird-mcp"
-  }
+  "type": "commonjs"
 }
