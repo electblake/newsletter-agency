@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rclone"
+  short_description: "Use rclone for cloud file sync"
+  default_prompt: "Use $rclone to inspect remotes and copy files with progress."

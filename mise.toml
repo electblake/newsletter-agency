@@ -4,8 +4,9 @@ python = "3.12.9"
 uv = "latest"
 
 [env]
-_.path = [".venv/Scripts", "node_modules/.bin"]
+_.path = [".venv/Scripts"]
+UV_LINK_MODE="copy"
 
 [tasks.mcp-email-serve]
 description = "start server tool: mcp-email-server"
-run = "uv run python -m mcp-email-serve"
+run = "uv run mcp-email-server"

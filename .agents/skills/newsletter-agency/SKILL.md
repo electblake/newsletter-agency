@@ -7,6 +7,10 @@ description: Main project skill for the newsletter-agency workspace. Use first f
 
 This is the primary project skill for `newsletter-agency`. Start here for project work, tool management, MCP server/client configuration, email server operations, and user-facing capability reports.
 
+## Mandatory Reliability Rule
+
+Default behavior must not use fallback logic, silent error paths, or degraded alternative flows. If a required dependency, configuration, account, folder, or runtime precondition is missing, fail fast with a clear actionable error instead of substituting defaults. Add fallback behavior only when it is functionally required and explicitly documented, or when the user explicitly requests it.
+
 ## First Response: Capability Report
 
 When the user asks what this project skill can do, asks about "Newsletter Agency", or seems unsure what is available, report the project capabilities before taking action:

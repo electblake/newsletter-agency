@@ -1,0 +1,54 @@
+{
+  "account": "newsletter@example.com",
+  "mailbox": {
+    "name": "INBOX",
+    "messages": 5,
+    "unseen": 2,
+    "recent": 2,
+    "flagged": 1,
+    "deleted": 0,
+    "drafts": 0
+  },
+  "emails": [
+    {
+      "uid": 48291,
+      "flags": ["\\Seen"],
+      "date": "2026-04-26 09:18",
+      "from": "Maya Chen <maya@example.com>",
+      "subject": "Re: April newsletter sponsorship",
+      "size": "18 KB"
+    },
+    {
+      "uid": 48292,
+      "flags": ["\\Recent"],
+      "date": "2026-04-26 09:41",
+      "from": "Alex Rivera <alex@example.com>",
+      "subject": "Quick question about tomorrow's issue",
+      "size": "7 KB"
+    },
+    {
+      "uid": 48293,
+      "flags": ["\\Seen", "\\Flagged"],
+      "date": "2026-04-26 10:03",
+      "from": "Jordan Lee <jordan@example.com>",
+      "subject": "Client quote for next issue",
+      "size": "11 KB"
+    },
+    {
+      "uid": 48294,
+      "flags": ["\\Answered", "\\Seen"],
+      "date": "2026-04-26 10:27",
+      "from": "Priya Shah <priya@example.com>",
+      "subject": "Thanks for the feature",
+      "size": "5 KB"
+    },
+    {
+      "uid": 48295,
+      "flags": ["\\Recent"],
+      "date": "2026-04-26 10:52",
+      "from": "Newsletter System <no-reply@example.com>",
+      "subject": "Bounce report for launch segment",
+      "size": "24 KB"
+    }
+  ]
+}

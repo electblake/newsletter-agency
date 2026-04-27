@@ -1,0 +1,22 @@
+---
+template: "email-list"
+account: {{ account | json_dump }}
+mailbox: {{ mailbox | json_dump }}
+emails: {{ emails | json_dump }}
+---
+
+# {{ account }}
+
+## Mailbox Stats
+
+| Mailbox | Messages | Unseen | Recent | Flagged | Deleted | Drafts |
+|---|---:|---:|---:|---:|---:|---:|
+| {{ mailbox.name | md_cell }} | {{ mailbox.messages }} | {{ mailbox.unseen }} | {{ mailbox.recent }} | {{ mailbox.flagged }} | {{ mailbox.deleted }} | {{ mailbox.drafts }} |
+
+## {{ mailbox.name | md_cell }}
+
+| UID | Flags | Date | From | Subject | Size |
+|---:|---|---|---|---|---:|
+{% for email in emails -%}
+| {{ email.uid }} | {{ email.flags | md_join(' ') }} | {{ email.date | md_cell }} | {{ email.from | md_cell }} | {{ email.subject | md_cell }} | {{ email.size | md_cell }} |
+{% endfor -%}

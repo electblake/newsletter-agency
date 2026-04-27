@@ -1,0 +1,36 @@
+<!--
+source: https://raw.githubusercontent.com/Gentux/imap-cli/master/CHANGELOG.txt
+retrieved: 2026-04-26T21:03:50.611364+00:00
+final_url: https://raw.githubusercontent.com/Gentux/imap-cli/master/CHANGELOG.txt
+content_type: text/plain
+-->
+
+v0.7, 04-21-2018 --
+    Fix issues
+    Get more contributors
+
+v0.6, 09-22-2014 --
+    Clean up and complete documentation
+    Clean up code
+    Generate Debian package
+    Test coverage > 90%
+
+v0.5, 09-08-2014 --
+    Add IMAP Shell in scripts directory
+    Display search and list by thread
+    Add tests and tests coverage
+
+v0.4, 08-06-2014 --
+    Add advanced search
+    Rewrite code structures
+    Use UID instead of volatile ID
+
+v0.3, 07-25-2014 --
+    Add documentation
+    Rewrite code structures
+
+v0.2, 07-22-2014 --
+    Add basic search
+    Handle IMAP flags
+
+v0.1, 07-10-2014 -- Initial release.

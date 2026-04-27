@@ -137,4 +137,4 @@ build/
 .playwright
 .playwright*
 .env
-
+data/

@@ -1,0 +1,294 @@
+<!--
+source: https://raw.githubusercontent.com/microsoft/mcp-gateway/main/deployment/k8s/local-deployment.yml
+retrieved: 2026-04-26T21:40:34.699153+00:00
+final_url: https://raw.githubusercontent.com/microsoft/mcp-gateway/main/deployment/k8s/local-deployment.yml
+content_type: text/plain
+-->
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: adapter
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: redis-secret
+  namespace: adapter
+type: Opaque
+stringData:
+  # Local development only. Override with your own value if needed.
+  password: localdev-redis-pass
+  connectionString: "redis-service:6379,password=localdev-redis-pass"
+  gatewaySecret: localdev-gateway-secret
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcpgateway
+  namespace: adapter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mcpgateway
+  template:
+    metadata:
+      labels:
+        app: mcpgateway
+    spec:
+      serviceAccountName: mcpgateway-sa
+      containers:
+        - name: mcpgateway-container
+          image: localhost:5000/microsoft-mcpgateway-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+            - name: Redis__ConnectionString
+              valueFrom:
+                secretKeyRef:
+                  name: redis-secret
+                  key: connectionString
+            - name: GatewaySettings__Secret
+              valueFrom:
+                secretKeyRef:
+                  name: redis-secret
+                  key: gatewaySecret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcpgateway-service
+  namespace: adapter
+spec:
+  selector:
+    app: mcpgateway
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: mcpgateway-sa
+  namespace: adapter
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: workload-sa
+  namespace: adapter
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: app-manager
+  namespace: adapter
+rules:
+  - apiGroups: ["apps"]
+    resources: ["statefulsets"]
+    verbs: ["get", "list", "create", "update", "delete", "watch"]
+  - apiGroups: [""]
+    resources: ["services", "pods"]
+    verbs: ["get", "list", "create", "update", "delete", "watch"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: app-manager-binding
+  namespace: adapter
+subjects:
+  - kind: ServiceAccount
+    name: mcpgateway-sa
+    namespace: adapter
+roleRef:
+  kind: Role
+  name: app-manager
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: toolgateway
+  namespace: adapter
+spec:
+  serviceName: toolgateway-service
+  replicas: 1
+  selector:
+    matchLabels:
+      app: toolgateway
+  template:
+    metadata:
+      labels:
+        app: toolgateway
+        adapter/type: "mcp"
+    spec:
+      serviceAccountName: mcpgateway-sa
+      containers:
+        - name: toolgateway-container
+          image: localhost:5000/microsoft-mcpgateway-tools:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+            - name: Redis__ConnectionString
+              valueFrom:
+                secretKeyRef:
+                  name: redis-secret
+                  key: connectionString
+            - name: GatewaySettings__Secret
+              valueFrom:
+                secretKeyRef:
+                  name: redis-secret
+                  key: gatewaySecret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: toolgateway-service
+  namespace: adapter
+spec:
+  clusterIP: "None"
+  selector:
+    app: toolgateway
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-service
+  namespace: adapter
+spec:
+  type: ClusterIP
+  ports:
+    - port: 6379
+      targetPort: 6379
+      protocol: TCP
+  selector:
+    app: redis
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: adapter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          command: ["redis-server", "--requirepass", "$(REDIS_PASSWORD)"]
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-secret
+                  key: password
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          livenessProbe:
+            tcpSocket:
+              port: 6379
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            exec:
+              command:
+                - redis-cli
+                - -a
+                - "$(REDIS_PASSWORD)"
+                - ping
+            initialDelaySeconds: 5
+            periodSeconds: 5
+---
+# NetworkPolicy: Only mcpgateway and toolgateway can reach Redis
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: redis-access
+  namespace: adapter
+spec:
+  podSelector:
+    matchLabels:
+      app: redis
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: mcpgateway
+        - podSelector:
+            matchLabels:
+              app: toolgateway
+      ports:
+        - protocol: TCP
+          port: 6379
+---
+# NetworkPolicy: Allow traffic to mcpgateway service
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-mcpgateway-ingress
+  namespace: adapter
+spec:
+  podSelector:
+    matchLabels:
+      app: mcpgateway
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8000
+---
+# NetworkPolicy: Only mcpgateway and toolgateway can reach adapter/tool pods
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: adapter-access
+  namespace: adapter
+spec:
+  podSelector:
+    matchLabels:
+      adapter/type: mcp
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: mcpgateway
+        - podSelector:
+            matchLabels:
+              app: toolgateway
+      ports:
+        - protocol: TCP
+          port: 8000

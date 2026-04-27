@@ -1,0 +1,39 @@
+---
+template: "email-view"
+account: {{ account | json_dump }}
+mailbox: {{ mailbox | json_dump }}
+email: {{ email | json_dump }}
+body: {{ body | json_dump }}
+attachments: {{ attachments | json_dump }}
+---
+
+# {{ account }}
+
+## {{ mailbox | md_cell }} / UID {{ email.uid }}
+
+| Field | Value |
+|---|---|
+| UID | {{ email.uid }} |
+| Message-ID | {{ email.message_id | md_cell }} |
+| Flags | {{ email.flags | md_join(' ') }} |
+| Date | {{ email.date | md_cell }} |
+| From | {{ email.from | md_cell }} |
+| To | {{ email.to | md_join(', ') }} |
+| Cc | {{ email.cc | md_join(', ') }} |
+| Bcc | {{ email.bcc | md_join(', ') }} |
+| Subject | {{ email.subject | md_cell }} |
+| Size | {{ email.size | md_cell }} |
+
+## Body
+
+{{ body }}
+
+## Attachments
+
+| Filename | Content Type | Size |
+|---|---|---:|
+{% for attachment in attachments -%}
+| {{ attachment.filename | md_cell }} | {{ attachment.content_type | md_cell }} | {{ attachment.size | md_cell }} |
+{% else -%}
+|  |  |  |
+{% endfor -%}

@@ -1,2 +1,0 @@
-"""Newsletter Agency application package."""
-

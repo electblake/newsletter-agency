@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "servers": [
+    {
+      "name": "newsletter_imap",
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "servers/imap_mcp_server.py"
+      ],
+      "cwd": "..",
+      "tool_prefix": "imap"
+    }
+  ]
+}

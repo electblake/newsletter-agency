@@ -1,0 +1,6 @@
+interface:
+  display_name: "IMAP Email"
+  short_description: "IMAP mailbox workflows with markdown output"
+  default_prompt: "Use $imap-email to list my INBOX and render it as markdown."
+policy:
+  allow_implicit_invocation: true

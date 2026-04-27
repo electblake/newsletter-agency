@@ -1,0 +1,7 @@
+interface:
+  display_name: "Changelog"
+  short_description: "Maintain the project changelog"
+  default_prompt: "Use $changelog to update CHANGELOG.md for the current repository changes."
+
+policy:
+  allow_implicit_invocation: true

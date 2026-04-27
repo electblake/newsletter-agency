@@ -1,0 +1,2 @@
+"""Newsletter Agency MCP gateway."""
+
