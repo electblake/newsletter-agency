@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import signal
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any, AsyncIterator
@@ -46,11 +47,13 @@ def _print_exposure_commands(host: str, port: int) -> None:
     print(f"  {public_mcp_url}")
     print()
     print("Public:")
-    print(f"  tailscale funnel --bg {local_target}")
+    print(f"  tailscale funnel {local_target}")
+    print("  https://tailscale.com/docs/features/tailscale-funnel")
     print(f"  cloudflared tunnel --url {local_http_url}")
     print()
     print("Tailnet Only:")
-    print(f"  tailscale serve --bg {local_target}")
+    print(f"  tailscale serve {local_target}")
+    print("  https://tailscale.com/docs/features/tailscale-serve")
     print()
 
 
@@ -181,6 +184,16 @@ async def run_http(
     _print_exposure_commands(host, port)
     config = uvicorn.Config(app, host=host, port=port, log_level="info")
     http_server = uvicorn.Server(config)
+
+    def _handle_signal(_signum: int, _frame: object | None = None) -> None:
+        http_server.should_exit = True
+
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        try:
+            signal.signal(sig, _handle_signal)
+        except (AttributeError, OSError, ValueError):
+            pass
+
     await http_server.serve()
 
 
@@ -204,7 +217,10 @@ def main() -> None:
     if args.inspect:
         asyncio.run(inspect_registry(args.registry))
         return
-    asyncio.run(run_http(args.registry, host=args.host, port=args.port, json_response=False))
+    try:
+        asyncio.run(run_http(args.registry, host=args.host, port=args.port, json_response=False))
+    except KeyboardInterrupt:
+        return
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog], and this project intends to follow [S
 ### Added
 
 - Added a project-local streamable HTTP MCP gateway with static upstream registration, prefixed tool discovery, health inspection, and foreground run scripts.
+- Added Gateway launcher GUI controls for grouped server and project actions, process polling, stop/reset actions, registry browsing, and quit handling while the server is running.
 - Added a project-local IMAP email skill with grounded `imap-cli` command guidance, strict markdown render templates, sample fixtures, and a local IMAP MCP server entrypoint.
 - Added a project-local rclone skill with official mirrored references, install guidance, command workflows, and destructive-operation safety gates.
 - Added dated agent grounding references for Keep a Changelog, MCP gateway work, IMAP CLI, rclone, Docker Compose concepts, Podman, and related MCP tooling.
